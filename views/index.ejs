@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+    <h1 style="margin-bottom: 2rem;">Latest Posts</h1>
+
+    <% if (posts.length> 0) { %>
+        <% posts.forEach(post=> { %>
+            <div class="post-card">
+                <h2><a href="/post/<%= post._id %>">
+                        <%= post.title %>
+                    </a></h2>
+                <div class="meta">
+                    By <%= post.author.username %> on <%= post.createdAt.toLocaleDateString() %>
+                </div>
+                <p class="post-content">
+                    <%= post.content.substring(0, 200) %>...
+                        <br>
+                        <a href="/post/<%= post._id %>" class="read-more">Read more &rarr;</a>
+                </p>
+            </div>
+            <% }) %>
+                <% } else { %>
+                    <p>No posts yet. Be the first to <a href="/new">write one</a>!</p>
+                    <% } %>
+
+                        <%- include('partials/footer') %>
